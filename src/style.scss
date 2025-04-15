@@ -1,0 +1,68 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --button-border: #7f7c7c;
+  --button-background: #717148;
+  --text-white: #f0f0f0;
+  --dark-grey: #2c2c2c;
+  --main-background: #797878;
+  --table-bg: #9f9b9b;
+
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #fff;
+
+  font-synthesis: none;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+
+  max-width: 100%;
+  min-height: 100vh;
+  margin: 0 auto;
+
+  background-color: var(--dark-grey);
+}
+
+button {
+  cursor: pointer;
+
+  padding: 0.6em 1.2em;
+  border: 1px solid transparent;
+  border-radius: 8px;
+
+  font-family: inherit;
+  font-size: 1em;
+  font-weight: 500;
+
+  background-color: #1a1a1a;
+
+  transition: border-color 0.25s;
+}
+
+button:hover {
+  border-color: #646cff;
+}
+
+.button:disabled {
+  pointer-events: none;
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+@media (hover: hover) {
+  :root {
+    background-color: #fff;
+  }
+
+  button {
+    background-color: #f9f9f9;
+  }
+}
