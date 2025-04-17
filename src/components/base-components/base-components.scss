@@ -1,0 +1,25 @@
+.button {
+  display: flex;
+
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--button-border);
+  border-radius: 0.5rem;
+
+  color: #fff;
+
+  background-color: var(--button-background);
+}
+
+.form {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  justify-content: center;
+
+  height: 2.5rem;
+}
+
+.input {
+  display: flex;
+  font-size: 1rem;
+}

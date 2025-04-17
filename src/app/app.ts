@@ -1,11 +1,11 @@
-import { createElement } from '@/utils/create-element';
+import { createDiv } from '@/components/base-components/base-components';
 import { initRouter } from '@/core/router';
 import { loginPage } from '@/pages/login/login';
 import { chatPage } from '@/pages/chat/chat';
 import { aboutPage } from '@/pages/about/about';
 import { navigate } from '@/core/router';
 
-export const appContainer = createElement('div', {
+export const appContainer = createDiv({
   className: ['app-container'],
 });
 
