@@ -31,7 +31,6 @@ const renderRoute = (path: string): void => {
 };
 
 export const navigate = (path: string): void => {
-  if (path === currentPath) return;
   currentPath = path;
   window.history.pushState({}, '', path);
   renderRoute(path);
