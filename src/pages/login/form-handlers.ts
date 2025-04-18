@@ -26,7 +26,6 @@ export const formHandlers = ({
     updatePassword(passwordInput.value);
     const isValid = !state.loginError && !state.passwordError;
     if (!isValid) return;
-
     console.log('Submiting', {
       login: state.login,
       password: state.password,

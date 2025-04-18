@@ -25,12 +25,13 @@ const createPasswordGroup = (): InputGroup => {
   });
 };
 
-const createSubmitButton = (): HTMLButtonElement => {
+export const createSubmitButton = (): HTMLButtonElement => {
   return createButton({
     textContent: 'Login',
     attributes: {
       type: 'submit',
     },
+    disabled: true,
   });
 };
 

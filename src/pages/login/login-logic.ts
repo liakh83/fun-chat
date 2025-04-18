@@ -12,7 +12,7 @@ export const initLoginForm = (elements: loginFormElements): void => {
 
   const { form, loginInput, passwordInput, loginError, passwordError, submitButton } = elements;
 
-  const { updateLogin, updatePassword } = updateInputs(state, loginError, passwordError);
+  const { updateLogin, updatePassword } = updateInputs(state, loginError, passwordError, submitButton);
   const { handleSubmit, handleKeydown } = formHandlers({
     state,
     loginInput,
