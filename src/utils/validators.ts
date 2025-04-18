@@ -16,15 +16,15 @@ export const validateLogin = (value: string): string => {
 
 export const validatePassword = (value: string): string => {
   if (value.length < MIN_PASSWORD_LENGTH) {
-    return `Password must be at least ${MIN_PASSWORD_LENGTH} characters.`;
+    return `Password must be at least ${MIN_PASSWORD_LENGTH} characters`;
   }
 
   if (!/[A-Z]/.test(value)) {
-    return 'Password must include at least one uppercase letter.';
+    return 'Password must include at least 1 uppercase letter';
   }
 
   if (!/\d/.test(value)) {
-    return 'Password must include at least one digit.';
+    return 'Password must include at least 1 digit';
   }
 
   return '';

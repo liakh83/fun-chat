@@ -6,11 +6,15 @@
 
 :root {
   --button-border: #7f7c7c;
-  --button-background: #717148;
-  --text-white: #f0f0f0;
+  --button-hover: #375f8a;
+  --button-bg: #0056b3;
+  --input-border-color: #007bff;
+  --text-color: #f0f0f0;
   --dark-grey: #2c2c2c;
-  --main-background: #797878;
+  --form-background: #3b3b3b;
   --table-bg: #9f9b9b;
+  --error: #d24b4b;
+  --letter-spacing: 0.06rem;
 
   font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
   font-weight: 500;
@@ -28,41 +32,13 @@ body {
   min-height: 100vh;
   margin: 0 auto;
 
+  letter-spacing: var(--letter-spacing);
+
   background-color: var(--dark-grey);
-}
-
-button {
-  cursor: pointer;
-
-  padding: 0.6em 1.2em;
-  border: 1px solid transparent;
-  border-radius: 8px;
-
-  font-family: inherit;
-  font-size: 1em;
-  font-weight: 500;
-
-  background-color: #1a1a1a;
-
-  transition: border-color 0.25s;
-}
-
-button:hover {
-  border-color: #646cff;
 }
 
 .button:disabled {
   pointer-events: none;
   cursor: not-allowed;
   opacity: 0.5;
-}
-
-@media (hover: hover) {
-  :root {
-    background-color: #fff;
-  }
-
-  button {
-    background-color: #f9f9f9;
-  }
 }
