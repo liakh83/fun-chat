@@ -1,4 +1,4 @@
-import { createInput, createLabel, createSpan } from '@/components/base-components/base-components.ts';
+import { createInput, createLabel, createSpan } from '@/components/base-components';
 import type { OptionsElement } from '@/types/interfaces.ts';
 import type { InputGroup } from '@/types/types.ts';
 

@@ -1,5 +1,5 @@
 import '@/pages/about/about.scss';
-import { createButton, createDiv } from '@/components/base-components/base-components';
+import { createButton, createDiv } from '@/components/base-components';
 import { navigate } from '@/core/router';
 
 export const aboutPage = (): HTMLElement => {

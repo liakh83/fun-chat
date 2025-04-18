@@ -1,5 +1,5 @@
 import './login-style.scss';
-import { createButton, createDiv } from '@/components/base-components/base-components';
+import { createButton, createDiv } from '@/components/base-components';
 import { createLoginFormElement } from './login-elements';
 import { initLoginForm } from './login-logic';
 import { navigate } from '@/core/router';

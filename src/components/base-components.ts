@@ -1,4 +1,3 @@
-import '@/components/base-components/base-components.scss';
 import { createElement } from '@/utils/create-element';
 import type { OptionsElement } from '@/types/interfaces';
 

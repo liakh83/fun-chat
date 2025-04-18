@@ -1,7 +1,7 @@
-import { createButton, createForm } from '@/components/base-components/base-components.ts';
+import { createButton, createForm } from '@/components/base-components';
 import type { loginFormElements } from '@/types/types';
 import type { InputGroup } from '@/types/types.ts';
-import { createInputGroup } from '@/components/input-group/input-group.ts';
+import { createInputGroup } from '@/components/input-group';
 
 const createLoginGroup = (): InputGroup => {
   return createInputGroup('Login', {
