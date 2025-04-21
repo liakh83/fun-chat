@@ -5,6 +5,8 @@
 }
 
 :root {
+  --overlay: rgb(0 0 0 / 40%);
+  --color-ligth: #fff;
   --button-border: #7f7c7c;
   --button-hover: #375f8a;
   --button-bg: #0056b3;
@@ -14,6 +16,7 @@
   --form-background: #3b3b3b;
   --table-bg: #9f9b9b;
   --error: #d24b4b;
+  --error-message: #b00020;
   --letter-spacing: 0.06rem;
 
   font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
@@ -41,4 +44,10 @@ body {
   pointer-events: none;
   cursor: not-allowed;
   opacity: 0.5;
+}
+
+.not-found {
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
