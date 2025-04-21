@@ -1,4 +1,6 @@
+import { sendLoginRequest } from '@/services/send-login';
 import type { loginFormState } from '@/types/types';
+import { navigate } from '@/core/router';
 
 type SubmitParams = {
   state: loginFormState;
@@ -24,12 +26,10 @@ export const formHandlers = ({
     event.preventDefault();
     updateLogin(loginInput.value);
     updatePassword(passwordInput.value);
+
     const isValid = !state.loginError && !state.passwordError;
     if (!isValid) return;
-    console.log('Submiting', {
-      login: state.login,
-      password: state.password,
-    });
+    sendLoginRequest(state.login, state.password);
   };
 
   const handleKeydown = (event: KeyboardEvent): void => {
