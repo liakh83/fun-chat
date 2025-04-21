@@ -19,7 +19,6 @@
   border-radius: 0.5rem;
 
   background-color: var(--form-background);
-  box-shadow: 0 2px 8px rgb(0 0 0 / 10%);
 }
 
 .label {
@@ -61,6 +60,8 @@
   letter-spacing: var(--letter-spacing);
 
   background-color: var(--button-bg);
+
+  transition: background-color 0.3s ease;
 }
 
 @media (hover: hover) {
