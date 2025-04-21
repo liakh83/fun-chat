@@ -18,4 +18,5 @@ initRouter(
   appContainer,
 );
 
-navigate('/login');
+const isLogin = sessionStorage.getItem('isLogin') === 'true';
+navigate(isLogin ? '/chat' : '/login');

@@ -16,7 +16,15 @@ export const initRouter = (routeList: Route[], appContainer: HTMLDivElement): vo
 };
 
 const renderRoute = (path: string): void => {
+  const isLogin = sessionStorage.getItem('isLogin') === 'true';
   const route = routes.find((route) => route.path === path);
+
+  if (path === '/login' && isLogin) {
+    window.history.pushState({}, '', '/chat');
+    renderRoute('/chat');
+    return;
+  }
+
   container.replaceChildren();
   if (route) {
     const page = route.render();
@@ -32,6 +40,7 @@ const renderRoute = (path: string): void => {
 
 export const navigate = (path: string): void => {
   currentPath = path;
+
   window.history.pushState({}, '', path);
   renderRoute(path);
 };

@@ -11,7 +11,6 @@ const connectSocket = (): void => {
 
   socket.onopen = (): void => {
     console.log('connect is open');
-    // socket?.send(JSON.stringify('massage'))
   };
 
   socket.onmessage = (event): void => {
