@@ -1,3 +1,4 @@
+import '@/app/app.scss';
 import { createDiv } from '@/components/base-components';
 import { initRouter } from '@/core/router';
 import { loginPage } from '@/pages/login/login';
@@ -18,5 +19,11 @@ initRouter(
   appContainer,
 );
 
-const isLogin = sessionStorage.getItem('isLogin') === 'true';
-navigate(isLogin ? '/chat' : '/login');
+const user = sessionStorage.getItem('user');
+if (user) {
+  const userData = JSON.parse(user);
+  console.log(userData.isLogined);
+  navigate(userData.isLogined ? '/chat' : '/login');
+} else {
+  navigate('/login');
+}

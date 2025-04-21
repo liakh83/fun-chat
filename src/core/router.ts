@@ -16,7 +16,8 @@ export const initRouter = (routeList: Route[], appContainer: HTMLDivElement): vo
 };
 
 const renderRoute = (path: string): void => {
-  const isLogin = sessionStorage.getItem('isLogin') === 'true';
+  const userData = sessionStorage.getItem('user');
+  const isLogin = userData ? JSON.parse(userData).isLogined === true : false;
   const route = routes.find((route) => route.path === path);
 
   if (path === '/login' && isLogin) {

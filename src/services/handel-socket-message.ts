@@ -7,12 +7,24 @@ export const handelSocketMessage = (event: MessageEvent): void => {
     const data = JSON.parse(event.data);
     if (data.type === 'ERROR') {
       showMessage(data.payload.error, appContainer);
+      sessionStorage.removeItem('currentUser');
     }
     if (data.type === 'USER_LOGIN') {
       const userPayload = data.payload.user;
 
       if (userPayload.isLogined) {
-        sessionStorage.setItem('isLogin', userPayload.isLogined);
+        const userData = sessionStorage.getItem('currentUser');
+        if (userData) {
+          const currentUser = JSON.parse(userData);
+          const user = {
+            login: currentUser.login,
+            password: currentUser.password,
+            isLogined: true,
+          };
+          sessionStorage.setItem('user', JSON.stringify(user));
+          sessionStorage.removeItem('currentUser');
+        }
+
         navigate('/chat');
       }
     }
