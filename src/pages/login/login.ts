@@ -8,6 +8,10 @@ export const loginPage = (): HTMLElement => {
   const wrapperForm = createDiv({ className: ['login-page'] });
   const formElement = createLoginFormElement();
 
+  formElement.loginInput.value = '';
+  formElement.passwordInput.value = '';
+  formElement.submitButton.disabled = true;
+
   const aboutButton = createButton({
     className: ['button', 'about-button'],
     textContent: 'About app',

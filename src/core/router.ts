@@ -25,10 +25,14 @@ const renderRoute = (path: string): void => {
   const route = routes.find((route) => route.path === path);
 
   if (path === '/login' && isLogin) {
-    navigate('/chat');
+    navigate('/chat', true);
     return;
   }
 
+  if (!isLogin && path !== '/login' && path !== '/about') {
+    navigate('/login', true);
+    return;
+  }
   container.replaceChildren();
   if (route) {
     const page = route.render();
@@ -42,6 +46,10 @@ const renderRoute = (path: string): void => {
   }
 };
 
-export const navigate = (path: string): void => {
-  window.location.hash = path;
+export const navigate = (path: string, replace = false): void => {
+  if (replace) {
+    window.location.replace(`#${path}`);
+  } else {
+    window.location.hash = path;
+  }
 };

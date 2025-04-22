@@ -9,7 +9,7 @@ const createLoginGroup = (): InputGroup => {
       type: 'text',
       name: 'login',
       placeholder: 'Enter your login',
-      autocomplete: 'username',
+      autocomplete: 'off',
     },
   });
 };
@@ -20,7 +20,7 @@ const createPasswordGroup = (): InputGroup => {
       type: 'password',
       name: 'password',
       placeholder: 'Enter your password',
-      autocomplete: 'current-password',
+      autocomplete: 'off',
     },
   });
 };

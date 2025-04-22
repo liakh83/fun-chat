@@ -1,6 +1,5 @@
 import { sendLoginRequest } from '@/services/send-login';
 import type { loginFormState } from '@/types/types';
-import { navigate } from '@/core/router';
 
 type SubmitParams = {
   state: loginFormState;
