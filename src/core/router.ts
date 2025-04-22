@@ -9,10 +9,14 @@ export const initRouter = (routeList: Route[], appContainer: HTMLDivElement): vo
   routes = routeList;
   container = appContainer;
 
-  window.addEventListener('popstate', () => {
-    renderRoute(window.location.pathname);
+  window.addEventListener('hashchange', () => {
+    renderRoute(getHashPath());
   });
-  renderRoute(window.location.pathname);
+  renderRoute(getHashPath());
+};
+
+const getHashPath = (): string => {
+  return window.location.hash.replace('#', '') || '/login';
 };
 
 const renderRoute = (path: string): void => {
@@ -21,8 +25,7 @@ const renderRoute = (path: string): void => {
   const route = routes.find((route) => route.path === path);
 
   if (path === '/login' && isLogin) {
-    window.history.pushState({}, '', '/chat');
-    renderRoute('/chat');
+    navigate('/chat');
     return;
   }
 
@@ -40,8 +43,5 @@ const renderRoute = (path: string): void => {
 };
 
 export const navigate = (path: string): void => {
-  currentPath = path;
-
-  window.history.pushState({}, '', path);
-  renderRoute(path);
+  window.location.hash = path;
 };
