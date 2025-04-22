@@ -1,0 +1,43 @@
+.wrapper-users {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.user {
+  cursor: pointer;
+
+  padding: 0.5rem;
+  border: 1px solid var(--button-border);
+  border-radius: 0.5rem;
+
+  font-size: 1rem;
+  color: var(--text-color);
+
+  background-color: var(--form-background);
+
+  transition: background-color 0.3s;
+}
+
+.user:hover {
+  background-color: var(--button-hover);
+}
+
+.search-user {
+  width: 100%;
+  margin-bottom: 1rem;
+  padding: 0.5rem;
+  border: 3px solid var(--input-border-color);
+  border-radius: 0.5rem;
+
+  font-size: 1rem;
+}
+
+.wrapper-list-user {
+  width: 35%;
+  min-height: auto;
+  padding: 1rem;
+  border-radius: 0.5rem;
+
+  background-color: var(--table-bg);
+}

@@ -1,4 +1,5 @@
-import { createButton, createDiv, createForm, createInput, createSpan } from '@/components/base-components';
+import '@/pages/chat/chat-list-message/list-message.scss';
+import { createButton, createDiv, createForm, createSpan } from '@/components/base-components';
 import { createElement } from '@/utils/create-element';
 
 export const createListMessage = (user: string): HTMLDivElement => {
@@ -9,19 +10,21 @@ export const createListMessage = (user: string): HTMLDivElement => {
 
   const message = createDiv({
     className: ['message-text'],
+    textContent: user,
   });
 
   const messagesList = createDiv({
-    className: ['messagesList'],
+    className: ['messages-list'],
     children: [message],
   });
 
   const inputMessage = createElement('textarea', {
-    className: ['inputMessage'],
+    className: ['input-message'],
   });
 
   const submitButton = createButton({
     className: ['button', 'submit-btn'],
+    textContent: 'Send',
   });
 
   const form = createForm({

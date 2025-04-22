@@ -27,7 +27,7 @@ export const chatPage = (): HTMLElement => {
   const footer = createFooter();
 
   const main = createElement('main', {
-    className: ['chat-wpapper'],
+    className: ['chat-wrapper'],
     children: [chatListUsers, messagesList],
   });
 

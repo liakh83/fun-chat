@@ -1,0 +1,43 @@
+.footer {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-around;
+
+  padding: 1rem 2rem;
+  border-radius: 0.5rem;
+
+  color: var(--text-color);
+
+  background-color: var(--form-background);
+}
+
+.logo {
+  cursor: pointer;
+
+  display: block;
+
+  width: 100px;
+  height: 40px;
+  border-radius: 0.5rem;
+
+  background-image: url("/logo/logo.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}
+
+.link-git {
+  font-size: 1rem;
+  color: var(--button-bg);
+  text-decoration: none;
+}
+
+.link-git:hover {
+  text-decoration: underline;
+}
+
+.year {
+  font-size: 1rem;
+  color: var(--text-color);
+}

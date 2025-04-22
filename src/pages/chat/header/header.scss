@@ -1,12 +1,14 @@
 .header-chat {
   display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
   align-items: center;
   justify-content: space-between;
 
   padding: 1rem 2rem;
   border-radius: 0.5rem;
 
-  color: var(text-color);
+  color: var(--text-color);
 
   background-color: var(--form-background);
 }
@@ -25,4 +27,15 @@
 .btn-wrapper {
   display: flex;
   gap: 0.5rem;
+}
+
+@media (width < 457px) {
+  .btn-wrapper {
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .btn-wrapper button {
+    flex: 1;
+  }
 }

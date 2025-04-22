@@ -5,10 +5,19 @@ import { createElement } from '@/utils/create-element';
 export const createFooter = (): HTMLElement => {
   const logo = createElement('a', {
     className: ['logo'],
+    attributes: {
+      href: 'https://rs.school/',
+      target: '_blank',
+    },
   });
 
   const linkGit = createElement('a', {
     className: ['link-git'],
+    attributes: {
+      href: 'https://github.com/liakh83',
+      target: '_blank',
+    },
+    textContent: 'liakh83',
   });
 
   const year = createSpan({
