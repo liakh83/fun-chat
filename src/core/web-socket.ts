@@ -1,4 +1,7 @@
+import { appContainer } from '@/app/app';
 import { handelSocketMessage } from '@/services/handel-socket-message';
+import { reloginUser } from '@/services/relogi-user';
+import { showMessage } from '@/view/show-message';
 
 const WS_URL = import.meta.env.VITE_WS_URL;
 
@@ -11,6 +14,7 @@ const connectSocket = (): void => {
 
   socket.onopen = (): void => {
     console.log('connect is open');
+    reloginUser(socket!);
   };
 
   socket.onmessage = (event): void => {
@@ -19,7 +23,7 @@ const connectSocket = (): void => {
   };
 
   socket.onclose = (): void => {
-    console.log('connect is close');
+    showMessage('Connection to the server lost. Reconnecting...', appContainer);
 
     setTimeout(() => {
       console.log('try start connect');
@@ -32,6 +36,5 @@ const connectSocket = (): void => {
   };
 };
 
-export const getSocket = (): WebSocket | null => socket;
-
 connectSocket();
+export const getSocket = (): WebSocket | null => socket;

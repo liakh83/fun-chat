@@ -7,3 +7,8 @@ export interface OptionsElement<K extends keyof HTMLElementTagNameMap> extends P
   children?: HTMLElement[];
   src?: string;
 }
+
+export interface User {
+  login: string;
+  isLogined: boolean;
+}

@@ -7,6 +7,22 @@ import { createListUsers } from '@/pages/chat/chat-list-users/list-users';
 import { createListMessage } from './chat-list-message/chat-message';
 import { createElement } from '@/utils/create-element';
 import { createFooter } from './footer/footer';
+import { requestActiveUsers } from '@/services/active-users';
+import { setUpdateUserList } from '@/services/update-users';
+import { requestInActiveUsers } from '@/services/inactive-users';
+import { getSocket } from '@/core/web-socket';
+
+const waitSocketAndRequestUsers = (): void => {
+  const socket = getSocket();
+
+  if (socket && socket.readyState === WebSocket.OPEN) {
+    requestInActiveUsers();
+    requestActiveUsers();
+  } else {
+    setTimeout(waitSocketAndRequestUsers, 100);
+  }
+};
+
 export const chatPage = (): HTMLElement => {
   const userData = sessionStorage.getItem('user');
 
@@ -22,13 +38,17 @@ export const chatPage = (): HTMLElement => {
   };
 
   const header = createHeader(login, onLogout, onNavigateAbout);
-  const chatListUsers = createListUsers(login);
+  const listUsers = createListUsers();
+  setUpdateUserList(listUsers.updateUserList);
+
+  waitSocketAndRequestUsers();
+
   const messagesList = createListMessage(login);
   const footer = createFooter();
 
   const main = createElement('main', {
     className: ['chat-wrapper'],
-    children: [chatListUsers, messagesList],
+    children: [listUsers.element, messagesList],
   });
 
   const element = createDiv({
