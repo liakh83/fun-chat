@@ -22,7 +22,6 @@ initRouter(
 const user = sessionStorage.getItem('user');
 if (user) {
   const userData = JSON.parse(user);
-  console.log(userData.isLogined);
   navigate(userData.isLogined ? '/chat' : '/login');
 } else {
   navigate('/login');

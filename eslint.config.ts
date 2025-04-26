@@ -36,6 +36,7 @@ export default [
       ],
       '@typescript-eslint/member-ordering': 'error',
       'class-methods-use-this': 'error',
+      'no-console': 'warn',
     },
   },
 ];

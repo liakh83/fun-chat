@@ -17,8 +17,5 @@ export const reloginUser = (socket: WebSocket): void => {
       },
     };
     socket.send(JSON.stringify(loginMessage));
-    console.log('Relogin sent');
-  } catch (error) {
-    console.error('Invalid user data in sessionStorage:', error);
-  }
+  } catch (error) {}
 };

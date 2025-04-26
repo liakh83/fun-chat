@@ -4,7 +4,6 @@ import { showMessage } from '@/view/show-message';
 import { callUpdateUserList } from '@/services/update-users';
 import { requestActiveUsers } from './active-users';
 import { requestInActiveUsers } from './inactive-users';
-import type { User } from '@/types/interfaces';
 
 export const handelSocketMessage = (event: MessageEvent): void => {
   try {
@@ -35,21 +34,16 @@ export const handelSocketMessage = (event: MessageEvent): void => {
 
     if (data.type === 'USER_ACTIVE') {
       const payload = data.payload;
-      console.log('USER_ACTIVE', payload.users);
       callUpdateUserList(payload.users);
     }
     if (data.type === 'USER_INACTIVE') {
       const payload = data.payload;
-      console.log('USER_INACTIVE', payload.users);
     }
 
     if (data.type === 'USER_EXTERNAL_LOGIN' || data.type === 'USER_EXTERNAL_LOGOUT') {
       const payload = data.payload;
-      console.log('USER_EXTERNAL_LOGIN or USER_EXTERNAL_LOGOUT', payload.user);
       requestActiveUsers();
       requestInActiveUsers();
     }
-  } catch (error) {
-    console.log('no message on server', error);
-  }
+  } catch (error) {}
 };
